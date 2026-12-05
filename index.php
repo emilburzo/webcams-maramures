@@ -60,9 +60,12 @@ include 'functions.php';
             return r.json();
         }).then(function (data) {
             if (!data || !data.signed) throw new Error('no signed url');
-            // absolute: the visitor's browser loads the stream from freecam directly,
-            // not through our /LiveApp/ proxy
-            return data.signed;
+            // freecam's edges only send CORS headers for their own origin, so the
+            // browser can't load them cross-origin: route both edges through our
+            // proxy, which answers same-origin and spoofs their Referer/Origin
+            var live2 = 'https://live2.freecam.ro:5443/LiveApp';
+            if (data.signed.indexOf(live2) === 0) return '/LiveApp2' + data.signed.slice(live2.length);
+            return data.signed.replace('https://live.freecam.ro:5443', '');
         });
     };
 })();
