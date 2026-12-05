@@ -40,7 +40,8 @@ include 'functions.php';
         return m ? m[2] : null;
     }
 
-    window._freecamSign = function (path) {
+    window._freecamSign = function (src) {
+        var url = src.charAt(0) === '/' ? 'https://live.freecam.ro:5443' + src : src;
         return ready.then(function (ok) {
             if (!ok) throw new Error('session failed');
             var xsrf = getCookie('XSRF-TOKEN');
@@ -52,14 +53,16 @@ include 'functions.php';
                     'Content-Type': 'application/json',
                     'X-XSRF-TOKEN': decodeURIComponent(xsrf)
                 },
-                body: JSON.stringify({ url: 'https://live.freecam.ro:5443' + path })
+                body: JSON.stringify({ url: url })
             });
         }).then(function (r) {
             if (!r.ok) throw new Error('sign ' + r.status);
             return r.json();
         }).then(function (data) {
             if (!data || !data.signed) throw new Error('no signed url');
-            return data.signed.replace('https://live.freecam.ro:5443', '');
+            // absolute: the visitor's browser loads the stream from freecam directly,
+            // not through our /LiveApp/ proxy
+            return data.signed;
         });
     };
 })();

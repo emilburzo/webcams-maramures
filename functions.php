@@ -5,7 +5,7 @@ function hls_cam($id, $title, $m3u8)
     $title_attr = htmlspecialchars($title, ENT_QUOTES);
     $id_js = json_encode($id);
     $src_js = json_encode($m3u8);
-    $needs_signing = str_starts_with($m3u8, '/LiveApp/') ? 'true' : 'false';
+    $needs_signing = (str_starts_with($m3u8, '/LiveApp/') || (str_starts_with($m3u8, 'https://') && str_contains($m3u8, '.freecam.ro'))) ? 'true' : 'false';
     echo <<<EOF
 <div id="{$id_attr}_wrapper" class="cam">
     <video id="$id_attr" title="$title_attr" width="500" height="280" controls muted autoplay playsinline></video>
@@ -15,6 +15,7 @@ function hls_cam($id, $title, $m3u8)
             var video = document.getElementById(id);
             var src = $src_js;
             var needsSign = $needs_signing;
+            var retries = 3;
             var hide = function () {
                 document.getElementById(id + '_wrapper').style.display = 'none';
             };
@@ -33,7 +34,14 @@ function hls_cam($id, $title, $m3u8)
                         }
                     });
                     hls.on(Hls.Events.ERROR, function (event, data) {
-                        if (data.fatal) hide();
+                        if (!data.fatal) return;
+                        // signed URLs expire (~2h): re-sign and resume instead of dying mid-stream
+                        hls.destroy();
+                        if (needsSign && window._freecamSign && retries-- > 0) {
+                            window._freecamSign(src).then(init).catch(hide);
+                        } else {
+                            hide();
+                        }
                     });
                 } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
                     video.src = url;
