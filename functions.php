@@ -15,7 +15,9 @@ function hls_cam($id, $title, $m3u8)
             var video = document.getElementById(id);
             var src = $src_js;
             var needsSign = $needs_signing;
-            var retries = 3;
+            // tokens live minutes, not hours, and a re-sign is a shared cached
+            // POST: retry generously instead of hiding mid-watch
+            var retries = 12;
             var hide = function () {
                 document.getElementById(id + '_wrapper').style.display = 'none';
             };
@@ -35,7 +37,7 @@ function hls_cam($id, $title, $m3u8)
                     });
                     hls.on(Hls.Events.ERROR, function (event, data) {
                         if (!data.fatal) return;
-                        // signed URLs expire (~2h): re-sign and resume instead of dying mid-stream
+                        // signed URLs expire (~5 min): re-sign and resume instead of dying mid-stream
                         hls.destroy();
                         if (needsSign && window._freecamSign && retries-- > 0) {
                             window._freecamSign(src).then(init).catch(hide);
