@@ -1,1 +1,1 @@
-http://webcam.maramures.io/
+https://webcam.maramures.io/
