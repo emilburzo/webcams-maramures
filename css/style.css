@@ -5,8 +5,12 @@ html, body {
     margin: 0;
 }
 
-header {
+header, footer {
     padding: 10px;
+}
+
+footer a {
+    color: inherit;
 }
 
 main {

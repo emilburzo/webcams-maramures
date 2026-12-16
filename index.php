@@ -29,48 +29,6 @@ include 'functions.php';
 
 <main>
 
-<script>
-(function () {
-    var ready = fetch('/freecam-init', { method: 'HEAD', credentials: 'same-origin' })
-        .then(function () { return true; })
-        .catch(function () { return false; });
-
-    function getCookie(name) {
-        var m = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
-        return m ? m[2] : null;
-    }
-
-    window._freecamSign = function (src) {
-        var url = src.charAt(0) === '/' ? 'https://live.freecam.ro:5443' + src : src;
-        return ready.then(function (ok) {
-            if (!ok) throw new Error('session failed');
-            var xsrf = getCookie('XSRF-TOKEN');
-            if (!xsrf) throw new Error('no XSRF token');
-            return fetch('/freecam-sign', {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-XSRF-TOKEN': decodeURIComponent(xsrf)
-                },
-                body: JSON.stringify({ url: url })
-            });
-        }).then(function (r) {
-            if (!r.ok) throw new Error('sign ' + r.status);
-            return r.json();
-        }).then(function (data) {
-            if (!data || !data.signed) throw new Error('no signed url');
-            // freecam's edges only send CORS headers for their own origin, so the
-            // browser can't load them cross-origin: route both edges through our
-            // proxy, which answers same-origin and spoofs their Referer/Origin
-            var live2 = 'https://live2.freecam.ro:5443/LiveApp';
-            if (data.signed.indexOf(live2) === 0) return '/LiveApp2' + data.signed.slice(live2.length);
-            return data.signed.replace('https://live.freecam.ro:5443', '');
-        });
-    };
-})();
-</script>
-
 <div id="webcam_suior_1_wrapper" class="cam">
     <img alt="Webcam Șuior" title="Șuior"
          src="https://camsuior1.npoint.ro/control/faststream.jpg?stream=full&fps=3&framecount=1000&rand=<?php echo time(); ?>"
@@ -99,23 +57,13 @@ include 'functions.php';
 
 <?php hls_cam("webcam_bm", "Baia Mare", "https://digilive.rcs-rds.ro/digilivedge/baia_mare_desktop.stream/index.m3u8"); ?>
 
-<?php hls_cam("webcam_aeroclub_bm", "Tăuții-Măgherăuș - Aeroclubul Baia Mare", "https://live2.freecam.ro:5443/LiveApp/streams/aeroclubul-romaniei-aeroclubul-baia-mare.m3u8"); ?>
-
 <div class="cam">
     <iframe width=500 height=280 src="https://ignis.maramures.io/player" title="Webcam Vârful Igniș - LIVE" frameborder="0" allow="accelerometer https://www.youtube.com; autoplay https://www.youtube.com; clipboard-write https://www.youtube.com; encrypted-media https://www.youtube.com; gyroscope https://www.youtube.com; picture-in-picture https://www.youtube.com; web-share https://www.youtube.com" allowfullscreen></iframe>
 </div>
 
-<?php hls_cam("webcam_izvoare", "Stațiunea Izvoare - Pârtie", "/LiveApp/streams/partia-de-schi-brazi-izvoare.m3u8"); ?>
-
 <?php hls_cam("webcam_izvoare_cora", "Izvoare - Pârtia Cora", "https://w1.webcamromania.ro/partiacora/index.m3u8"); ?>
 
 <?php hls_cam("domeniul_mogosa_lac", "Domeniul Mogoșa - Lac", "https://w2.webcamromania.ro/mmdomeniulmogoslac/index.m3u8"); ?>
-
-<?php hls_cam("webcam_cavnic", "Cavnic - Roata 1", "/LiveApp/streams/partia-de-schi-cavnic-roata-1.m3u8"); ?>
-
-<?php hls_cam("webcam_cavnic2", "Cavnic - Roata 2", "/LiveApp/streams/partia-de-schi-cavnic-roata-2.m3u8"); ?>
-
-<?php hls_cam("webcam_cavnic3", "Cavnic - Roata 3", "/LiveApp/streams/partia-de-schi-cavnic-roata-3.m3u8"); ?>
 
 <div title="Simared - Baraj Firiza" class="cam">
     <iframe width=500 height=280 src="https://rtsp.me/embed/fYstFyAz/" allowfullscreen
@@ -123,6 +71,15 @@ include 'functions.php';
 </div>
 
 </main>
+
+<footer>
+    <p>freecam.ro nu ne permite să afișăm aceste camere direct:</p>
+    <ul>
+        <li><a href="https://www.freecam.ro/aerodromuri/aerodromul-baia-mare">Tăuții-Măgherăuș - Aeroclubul Baia Mare</a></li>
+        <li><a href="https://www.freecam.ro/partii-de-schi/partia-de-schi-brazi-izvoare-maramures">Stațiunea Izvoare - Pârtie</a></li>
+        <li><a href="https://www.freecam.ro/partii-de-schi/partia-de-schi-cavnic">Cavnic - Roata 1, 2 și 3</a></li>
+    </ul>
+</footer>
 
 <script src="js/hls.min.js"></script>
 </body>
