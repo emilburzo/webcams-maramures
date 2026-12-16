@@ -25,6 +25,7 @@ There are no tests and no linter beyond PHP's syntax check.
   - `hls_cam($id, $title, $m3u8)` from `functions.php`: a `<video>` plus an inline script;
   - an `<iframe>` (Igniș, Baraj Firiza).
 - `hls_cam()` plays the stream with the vendored `js/hls.min.js` (loaded at the end of `<body>`; the per-cam scripts wait for `DOMContentLoaded`) and falls back to native HLS. It hides the tile on a fatal error and on a VOD playlist: an offline cam can serve a canned clip instead of failing, and every cam here is live. So a dead cam disappears instead of showing an error.
+- nginx sends `Cache-Control: no-cache`, so browsers revalidate every file on each load (a 304 when it hasn't changed). The stylesheet's URL carries a hash of its content, which also gets past copies cached before that header existed.
 - `css/style.css`: the tile grid (`auto-fill` columns of at least 500 px, 16:9 tiles).
 
 ## Constraints

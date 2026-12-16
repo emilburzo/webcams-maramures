@@ -18,7 +18,7 @@ include 'functions.php';
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#333333">
 
-    <link href="css/style.css" rel="stylesheet">
+    <link href="css/style.css?v=<?php echo substr(md5_file('css/style.css'), 0, 8); ?>" rel="stylesheet">
 </head>
 <body>
 
@@ -75,9 +75,9 @@ include 'functions.php';
 <footer>
     <p>freecam.ro nu ne permite să afișăm aceste camere direct:</p>
     <ul>
-        <li><a href="https://www.freecam.ro/aerodromuri/aerodromul-baia-mare">Tăuții-Măgherăuș - Aeroclubul Baia Mare</a></li>
-        <li><a href="https://www.freecam.ro/partii-de-schi/partia-de-schi-brazi-izvoare-maramures">Stațiunea Izvoare - Pârtie</a></li>
-        <li><a href="https://www.freecam.ro/partii-de-schi/partia-de-schi-cavnic">Cavnic - Roata 1, 2 și 3</a></li>
+        <li><a href="https://www.freecam.ro/aerodromuri/aerodromul-baia-mare">Tăuții-Măgherăuș <small>Aeroclubul Baia Mare</small></a></li>
+        <li><a href="https://www.freecam.ro/partii-de-schi/partia-de-schi-brazi-izvoare-maramures">Stațiunea Izvoare <small>Pârtie</small></a></li>
+        <li><a href="https://www.freecam.ro/partii-de-schi/partia-de-schi-cavnic">Cavnic <small>Roata 1, 2 și 3</small></a></li>
     </ul>
 </footer>
 
