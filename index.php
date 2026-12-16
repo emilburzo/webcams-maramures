@@ -18,7 +18,7 @@ include 'functions.php';
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#333333">
 
-    <link href="css/style.css" rel="stylesheet">
+    <link href="css/style.css?v=<?php echo substr(md5_file('css/style.css'), 0, 8); ?>" rel="stylesheet">
 </head>
 <body>
 

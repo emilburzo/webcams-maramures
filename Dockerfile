@@ -1,6 +1,7 @@
 FROM php:8.3-cli-alpine AS build
 WORKDIR /src
 COPY index.php functions.php ./
+COPY css/ css/
 RUN php index.php > index.html
 
 FROM nginxinc/nginx-unprivileged:1.27-alpine-slim
