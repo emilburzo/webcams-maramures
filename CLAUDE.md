@@ -15,7 +15,7 @@ There are no tests and no linter beyond PHP's syntax check.
 - Quick preview, edits show on reload: `php -S localhost:8080`
 - Production-like: `docker build -t webcams . && docker run --rm -p 8080:8080 webcams`
 - nginx config check: `docker run --rm webcams nginx -t`
-- Deploy: a push to `master` runs `.github/workflows/docker.yml`, which builds `linux/amd64` + `linux/arm64` and pushes `ghcr.io/emilburzo/webcams-maramures:{latest,<run_number>,<short_sha>}`. After that build finishes, `.ci/deploy.sh` applies `.ci/deploy.yaml` (Deployment, Service, Ingress) with the image tag set to the local `HEAD`'s short SHA.
+- Deploy: a push to `master` runs `.github/workflows/docker.yml`, which builds `linux/amd64` + `linux/arm64` and pushes `ghcr.io/emilburzo/webcams-maramures:{latest,<run_number>,<short_sha>}`. `.gitea/workflows/ci.yaml` waits for that image, then deploys `.ci/deploy.yaml` (Deployment, Service, Ingress) with the image tag set to the commit's short SHA.
 
 ## Architecture
 
