@@ -1,10 +1,10 @@
-FROM php:8.3-cli-alpine AS build
+FROM php:8.6-cli-alpine AS build
 WORKDIR /src
 COPY index.php functions.php ./
 COPY css/ css/
 RUN php index.php > index.html
 
-FROM nginxinc/nginx-unprivileged:1.27-alpine-slim
+FROM nginxinc/nginx-unprivileged:1.31-alpine-slim
 COPY --from=build /src/index.html /usr/share/nginx/html/index.html
 COPY css/ /usr/share/nginx/html/css/
 COPY js/ /usr/share/nginx/html/js/
