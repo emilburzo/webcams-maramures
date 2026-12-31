@@ -10,7 +10,7 @@ include 'functions.php';
 
     <title>Camere Web din Maramureș</title>
     <meta name="description" content="Webcam-uri în direct din zona Maramureș, în special de la munte">
-    <meta name="keywords" content="webcam, maramureș, baia mare, romania, românia, munte, cavnic, suior, lacul mogoșa, lacul bodi, ignis, varful ignis, borsa, borșa, pasul prislop">
+    <meta name="keywords" content="webcam, maramureș, baia mare, romania, românia, munte, cavnic, suior, ignis, varful ignis, borsa, borșa, pasul prislop">
 
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -24,7 +24,7 @@ include 'functions.php';
 
 <header>
     <p>Webcam-uri în direct din zona Maramureș (Baia Mare, Tăuții-Măgherăuș, Cavnic, Baraj Firiza, Borșa),
-        în special de la munte (Șuior, Lacul Mogoșa / Bodi, Cavnic, vârful Igniș, Stațiunea Izvoare, Telescaun și pârtie Borșa)</p>
+        în special de la munte (Șuior, Cavnic, vârful Igniș, Stațiunea Izvoare, Telescaun și pârtie Borșa)</p>
 </header>
 
 <main>
@@ -50,8 +50,6 @@ include 'functions.php';
 <?php image_cam("webcam_izvoare", "Stațiunea Izvoare - Pârtie", "/cam/izvoare-brazi.jpg"); ?>
 
 <?php hls_cam("webcam_izvoare_cora", "Izvoare - Pârtia Cora", "https://w1.webcamromania.ro/partiacora/index.m3u8"); ?>
-
-<?php hls_cam("domeniul_mogosa_lac", "Domeniul Mogoșa - Lac", "https://w2.webcamromania.ro/mmdomeniulmogoslac/index.m3u8"); ?>
 
 <?php image_cam("webcam_cavnic1", "Cavnic - Roata 1", "/cam/cavnic-roata-1.jpg"); ?>
 <?php image_cam("webcam_cavnic2", "Cavnic - Roata 2", "/cam/cavnic-roata-2.jpg"); ?>
